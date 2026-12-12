@@ -32,7 +32,7 @@ contract MetaSeniorPath1ForkTest is Test {
         address underlying = before.asset();
 
         address impl = address(new MetaSeniorVaultPath1());
-        bytes memory initData = abi.encodeWithSelector(MetaSeniorVaultPath1.initializePath1.selector);
+        bytes memory initData = "";
 
         vm.prank(ADMIN);
         IUUPSUpgradeable(PROXY).upgradeToAndCall(impl, initData);

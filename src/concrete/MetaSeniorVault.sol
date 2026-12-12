@@ -210,6 +210,7 @@ contract MetaSeniorVault is
 
     function deposit(uint256 assets, address receiver)
         public
+        virtual
         override
         nonReentrant
         whenNotPaused
@@ -227,6 +228,7 @@ contract MetaSeniorVault is
 
     function mint(uint256 shares, address receiver)
         public
+        virtual
         override
         nonReentrant
         whenNotPaused
@@ -246,7 +248,7 @@ contract MetaSeniorVault is
         revert("Use initiateCooldown then redeem");
     }
 
-    function initiateCooldown(uint256 shares) external whenNotPaused nonReentrant {
+    function initiateCooldown(uint256 shares) external virtual whenNotPaused nonReentrant {
         if (!vaultOpenToPublic) {
             require(whitelistedUsers[msg.sender], "User not whitelisted");
         }
@@ -270,6 +272,7 @@ contract MetaSeniorVault is
 
     function redeem(uint256 shares, address receiver, address owner)
         public
+        virtual
         override
         nonReentrant
         whenNotPaused
@@ -334,7 +337,7 @@ contract MetaSeniorVault is
         return 0;
     }
 
-    function previewRedeem(uint256 shares) public view override returns (uint256) {
+    function previewRedeem(uint256 shares) public view virtual override returns (uint256) {
         uint256 assetsBeforeFee = super.previewRedeem(shares);
         uint256 fee = (assetsBeforeFee * unstakingFeeBps) / BPS_DENOMINATOR;
         return assetsBeforeFee - fee;
