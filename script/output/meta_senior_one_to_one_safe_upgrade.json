@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "description": "Berachain Meta snrUSD H-01 fix: fixed 1:1 deposit/redeem (Path1OneToOne)",
+    "chainId": 80094,
+    "safe": "0xd60c3A29Fbe444cF9d3AA240F4a9263BC83bde61",
+    "proxy": "0xC38421E5577250EBa177Bc5bC832E747bea13Ee0",
+    "note": "PLACEHOLDER_IMPLEMENTATION must be replaced after Alan-approved deploy; do not execute from this agent run."
+  },
+  "transactions": [
+    {
+      "to": "0xC38421E5577250EBa177Bc5bC832E747bea13Ee0",
+      "value": "0",
+      "data": "0x4f1ef286000000000000000000000000000000000000000000000000000000000000dead00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+      "decoded": {
+        "function": "upgradeToAndCall(address,bytes)",
+        "args": {
+          "newImplementation": "0x000000000000000000000000000000000000dEaD",
+          "data": "0x"
+        }
+      }
+    }
+  ]
+}
